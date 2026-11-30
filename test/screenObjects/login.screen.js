@@ -1,4 +1,5 @@
 class LoginScreen {
+    
     constructor(){
         this.userNameInput = "~Username input field";
         this.passwordInput = "~Password input field";

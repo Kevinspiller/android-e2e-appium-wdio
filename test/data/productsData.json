@@ -1,0 +1,20 @@
+{
+    "product1": {
+        "name": "Sauce Labs Backpack",
+        "color": "blue",
+        "price": "$29.99",
+        "quantity": 1
+    },
+    "product2": {
+        "name": "Sauce Labs Bike Light",
+        "color": "black",
+        "price": "$9.99",
+        "quantity": 2
+    },
+    "product3": {
+        "name": "Sauce Labs Onesie",
+        "color": "red",
+        "price": "$15.99",
+        "quantity": 3
+    }
+}

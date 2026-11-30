@@ -6,5 +6,9 @@
     "userFail": {
         "username": "Usuárioerrado",
         "password": "Senhaerrada"
+    },
+    "userLockedOut": {
+        "username": "alice@example.com",
+        "password": "10203040"
     }
 }
