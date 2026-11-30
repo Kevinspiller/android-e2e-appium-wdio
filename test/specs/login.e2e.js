@@ -9,7 +9,7 @@ const APP_ID = 'com.saucelabs.mydemoapp.rn';
 beforeEach(async () => {
         await driver.execute('mobile: clearApp', { appId: APP_ID });
         await driver.activateApp(APP_ID);
-    });
+});
 
 
 describe('My Login application', () => {
@@ -24,5 +24,9 @@ describe('My Login application', () => {
         await LoginScreen.fillLoginForm(userData.userFail.username, userData.userFail.password);
         await expect($(LoginScreen.errorMessage)).toHaveText('Provided credentials do not match any user in this service.');
     })
+    it('should display error message with user locked out', async () => {
+        await MenuScreen.accessLoginScreen();
+        await LoginScreen.fillLoginForm(userData.userLockedOut.username, userData.userLockedOut.password);
+        await expect($(LoginScreen.errorMessage)).toHaveText('Sorry, this user has been locked out.');
+    })
 })
-
