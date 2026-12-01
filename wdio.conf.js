@@ -1,3 +1,5 @@
+import path from 'node:path'; 
+
 export const config = {
     //
     // ====================
@@ -54,7 +56,7 @@ export const config = {
         "platformName": "Android",
         "appium:platformVersion": "15",
         "appium:deviceName": "Pixel 8 API 35",
-        "appium:app": "C:\\Study\\LumeStack\\appium-android-automation\\app\\Android-MyDemoAppRN.1.0.0.build-130.apk",
+        "appium:app": path.resolve('./app/Android-MyDemoAppRN.1.0.0.build-130.apk'),
         "appium:automationName": "UiAutomator2",
         "appium:appWaitActivity": "com.saucelabs.mydemoapp.rn.*",
         "appium:shouldTerminateApp": false,
