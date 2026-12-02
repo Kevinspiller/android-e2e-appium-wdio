@@ -4,13 +4,6 @@ import { $ } from '@wdio/globals'
 import MenuScreen from '../screenObjects/menu.screen.js'
 import LoginScreen from '../screenObjects/login.screen.js'
 
-const APP_ID = 'com.saucelabs.mydemoapp.rn';
-
-beforeEach(async () => {
-        await driver.execute('mobile: clearApp', { appId: APP_ID });
-        await driver.activateApp(APP_ID);
-});
-
 
 describe('My Login application', () => {
     it('should login with valid credentials', async () => {
@@ -29,4 +22,11 @@ describe('My Login application', () => {
         await LoginScreen.fillLoginForm(userData.userLockedOut.username, userData.userLockedOut.password);
         await expect($(LoginScreen.errorMessage)).toHaveText('Sorry, this user has been locked out.');
     })
+    it('should logout successfully', async () => {
+        await MenuScreen.accessLoginScreen();
+        await LoginScreen.fillLoginForm(userData.userSuccess.username, userData.userSuccess.password);
+        await MenuScreen.accessLogoutScreen();
+        await expect($('id=android:id/alertTitle')).toHaveText('You are successfully logged out.');
+
+    });
 })

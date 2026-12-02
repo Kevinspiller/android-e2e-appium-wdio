@@ -4,18 +4,12 @@ import { $ } from '@wdio/globals'
 import MenuScreen from '../screenObjects/menu.screen.js'
 import CatalogScreen from '../screenObjects/catalog.screen.js'
 
-const APP_ID = 'com.saucelabs.mydemoapp.rn';
-
-beforeEach(async () => {
-        await driver.execute('mobile: clearApp', { appId: APP_ID });
-        await driver.activateApp(APP_ID);
-});
-
 describe('My Catalog application', () => {
     it('should display catalog screen', async () => {
         await MenuScreen.accessCatalogScreen();
         await expect($('//*[@text="Products"]')).toBeDisplayed();
     })
+    
     it('should display product accessed information', async () => {
         await MenuScreen.accessCatalogScreen();
         await CatalogScreen.accessProduct(productsData.product1.name);
@@ -23,4 +17,13 @@ describe('My Catalog application', () => {
         await expect($('//*[@text="' + productsData.product1.price + '"]')).toBeDisplayed();
         await expect($(CatalogScreen.productColor.replace("{{color}}", productsData.product1.color))).toBeDisplayed();
     })
+
+    it('checkout product successfully', async () => {
+        await CatalogScreen.addProductToCart(productsData.product3.name, productsData.product3.color);
+        await $('~cart badge').click();
+        await expect($('~product label')).toHaveText(productsData.product3.name);
+        await expect($('~product price')).toHaveText(productsData.product3.price);
+        await expect($(`//android.view.ViewGroup[@content-desc="${productsData.product3.color} circle"]`)).toBeDisplayed();
+    });
+
 })

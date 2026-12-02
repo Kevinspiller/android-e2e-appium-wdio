@@ -1,4 +1,5 @@
-import path from 'node:path'; 
+import path from 'node:path';
+
 
 export const config = {
     //
@@ -59,8 +60,7 @@ export const config = {
         "appium:app": path.resolve('./app/Android-MyDemoAppRN.1.0.0.build-130.apk'),
         "appium:automationName": "UiAutomator2",
         "appium:appWaitActivity": "com.saucelabs.mydemoapp.rn.*",
-        "appium:shouldTerminateApp": false,
-        "appium:systemPort": 8200
+        "appium:shouldTerminateApp": false
     }],
 
     //
@@ -214,11 +214,11 @@ export const config = {
      */
     // beforeSuite: function (suite) {
     // },
-    /**
-     * Function to be executed before a test (in Mocha/Jasmine) starts.
-     */
-    // beforeTest: function (test, context) {
-    // },
+    beforeTest: async function () {
+        await driver.execute('mobile: clearApp', { appId: 'com.saucelabs.mydemoapp.rn' });
+        await driver.activateApp('com.saucelabs.mydemoapp.rn');
+        await $('~products screen').waitForDisplayed({ timeout: 15000 });
+    },
     /**
      * Hook that gets executed _before_ a hook within the suite starts (e.g. runs before calling
      * beforeEach in Mocha)
